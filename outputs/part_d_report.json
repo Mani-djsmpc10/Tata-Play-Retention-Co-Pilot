@@ -1,0 +1,112 @@
+{
+  "classifier": {
+    "weak": {
+      "valid_labels": 0,
+      "correct": 0,
+      "accuracy_pct": 0.0,
+      "rate_limits_recovered": 18
+    },
+    "zero_shot": {
+      "valid_labels": 146,
+      "correct": 123,
+      "accuracy_pct": 84.25,
+      "rate_limits_recovered": 18
+    },
+    "few_shot": {
+      "valid_labels": 146,
+      "correct": 142,
+      "accuracy_pct": 97.26,
+      "rate_limits_recovered": 18
+    }
+  },
+  "few_shot_errors": [
+    {
+      "ticket_id": "T0041",
+      "text": "Subscriber ID TP01253. My last recharge went through fine, now I want to move to the Premium plan.",
+      "true_category": "plan_change",
+      "few_shot": "billing"
+    },
+    {
+      "ticket_id": "T0094",
+      "text": "I want to cancel my subscription because the picture keeps freezing.",
+      "true_category": "cancellation",
+      "few_shot": "signal"
+    },
+    {
+      "ticket_id": "T0110",
+      "text": "Subscriber ID TP00447. I do not want to cancel, but there is no signal since last night.",
+      "true_category": "signal",
+      "few_shot": "cancellation"
+    },
+    {
+      "ticket_id": "T0136",
+      "text": "Subscriber ID TP02248. I do not want to cancel, but there is no signal since last night. Please help.",
+      "true_category": "signal",
+      "few_shot": "cancellation"
+    }
+  ],
+  "extraction": {
+    "valid_first_attempt": 118,
+    "valid_after_retry": 28,
+    "manual_review": 4,
+    "first_attempt_failures": 32,
+    "first_failure_kinds": {
+      "invalid_json": 16,
+      "schema_validation": 16
+    },
+    "first_failure_detail": {
+      "chatty_invalid_json": 12,
+      "unreadable_ticket": 4,
+      "urgency_out_of_range": 6,
+      "invalid_category": 10
+    },
+    "rate_limits_recovered": 23,
+    "valid_records_wants_refund_true": 31,
+    "valid_records_null_subscriber_id": 75
+  },
+  "rag": {
+    "backend": "TF-IDF local fallback",
+    "chunk_count": 13,
+    "chunks_by_file": {
+      "cancellation_policy.txt": 2,
+      "plan_change_policy.txt": 3,
+      "recharge_and_refund_policy.txt": 3,
+      "retention_offers_policy.txt": 3,
+      "technical_support_policy.txt": 2
+    },
+    "top3_hits": 12,
+    "top1_hits": 12,
+    "answerable_similarity_min": 0.35,
+    "answerable_similarity_max": 0.485,
+    "answerable_similarity_mean": 0.425,
+    "unanswerable_similarities": [
+      0.26,
+      0.26,
+      0.3,
+      0.305
+    ],
+    "keyword_baseline_correct": 9,
+    "grounded_expected_facts": 12,
+    "unanswerable_fallbacks": 4,
+    "ungrounded_distinct_answers": 1,
+    "rejection_threshold": 0.3275,
+    "small_chunks": {
+      "count": 25,
+      "facts_in_top3": 10,
+      "grounded_expected_facts": 7
+    }
+  },
+  "retention_briefs": {
+    "valid": 15,
+    "risk_bands": {
+      "High": 14,
+      "Medium": 1
+    },
+    "actions": {
+      "Offer an auto-renew setup call and a 7 day grace extension.": 4,
+      "Offer a loyalty discount of 15 percent on the next three recharges.": 4,
+      "Offer a free add-on pack for 2 months.": 6,
+      "No retention offer applies; keep monitoring the account.": 1
+    }
+  }
+}
